@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens using HSL variables for easy theming */
+:root,
+.theme-creme-black {
+  /* Creme + Black palette (default) */
+  --bg: 45 40% 96%; /* creme */
+  --fg: 240 6% 10%; /* near-black */
+  --muted: 240 5% 26%;
+  --card: 0 0% 100%;
+  --accent: 40 40% 45%; /* gold default; will be overridden dynamically */
+  --accent-foreground: 48 20% 96%;
+  --ring: 40 40% 45%;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: hsl(var(--bg));
+  --color-foreground: hsl(var(--fg));
+  --color-muted: hsl(var(--muted));
+  --color-card: hsl(var(--card));
+  --color-accent: hsl(var(--accent));
+  --color-ring: hsl(var(--ring));
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Background flourish */
+body {
+  background: radial-gradient(1200px 600px at 80% -10%, hsl(var(--accent) / 0.12), transparent 60%),
+    radial-gradient(800px 400px at -10% 10%, hsl(var(--accent) / 0.10), transparent 50%),
+    linear-gradient(180deg, hsl(var(--bg)), hsl(var(--bg)));
+  color: hsl(var(--fg));
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.container {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-medium transition-colors cursor-pointer;
+}
+
+.btn-accent {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.btn-outline {
+  border: 1px solid hsl(var(--fg) / 0.12);
+}
+
+/* Subtle card styling */
+.card {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--fg) / 0.08);
 }
